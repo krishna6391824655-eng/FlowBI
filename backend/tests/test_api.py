@@ -60,7 +60,7 @@ class FlowBIApiTests(unittest.TestCase):
             content=b"name,score\nA,10\n",
             headers={"X-Filename": "scores.csv", "Content-Type": "text/csv"},
         )
-        self.assertEqual(denied.status_code, 403)
+        self.assertEqual(denied.status_code, 401)
 
         uploaded = self._upload_csv(self.owner_headers)
         self.assertEqual(uploaded.status_code, 200, uploaded.text)
